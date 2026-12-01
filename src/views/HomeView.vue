@@ -46,24 +46,14 @@ const fechas = [
   },
   // Ejemplos para que veas los distintos estados: reemplázalos por tus eventos reales
   {
-    nombre: 'Koreanity',
+    nombre: '????',
     lugar: 'Lugar por confirmar',
-    fecha: '2027-03-14',
+    fecha: '2026-12-19',
     hora: '15:00',
-    precio: 'Por confirmar',
+    precio: 'ENTRADA LIBERADA',
     estado: 'proximamente',
-    flyer: '/img/eventos/yokai2026.webp',
+    flyer: '/img/eventos/proximamente.webp',
     href: '#',
-  },
-  {
-    nombre: 'Artsuki',
-    lugar: 'Lugar por confirmar',
-    fecha: '2027-05-09',
-    hora: '14:00',
-    precio: '$6.000',
-    estado: 'agotado',
-    flyer: '/img/eventos/yokai2026.webp',
-    href: '#'
   },
 ]
 
