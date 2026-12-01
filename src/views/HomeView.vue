@@ -53,7 +53,7 @@ const fechas = [
     precio: 'ENTRADA LIBERADA',
     estado: 'proximamente',
     flyer: '/img/eventos/proximamente.webp',
-    href: '#',
+    href: 'https://portaldisc.com/evento/spookyyokai2026',
   },
 ]
 
