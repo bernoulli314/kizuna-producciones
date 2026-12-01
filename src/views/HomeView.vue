@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 
 /* ---------- Datos (edita aquí el contenido) ---------- */
 const enlaces = [
@@ -37,11 +37,69 @@ const fechas = [
   {
     nombre: 'Kizuna Spooky Yokai 2026',
     lugar: 'Parque Pedro de Valdivia, La Serena',
-    fecha: '31 de octubre de 2026',
+    fecha: '2026-10-31',
+    hora: '12:00',
+    precio: 'Desde $8.000',
+    estado: 'disponible',
     flyer: '/img/eventos/yokai2026.webp',
     href: 'https://portaldisc.com/evento/spookyyokai2026',
   },
+  // Ejemplos para que veas los distintos estados: reemplázalos por tus eventos reales
+  {
+    nombre: 'Koreanity',
+    lugar: 'Lugar por confirmar',
+    fecha: '2027-03-14',
+    hora: '15:00',
+    precio: 'Por confirmar',
+    estado: 'proximamente',
+    flyer: '/img/eventos/yokai2026.webp',
+    href: '#',
+  },
+  {
+    nombre: 'Artsuki',
+    lugar: 'Lugar por confirmar',
+    fecha: '2027-05-09',
+    hora: '14:00',
+    precio: '$6.000',
+    estado: 'agotado',
+    flyer: '/img/eventos/yokai2026.webp',
+    href: '#'
+  },
 ]
+
+const etiquetas = {
+  disponible: 'Entradas disponibles',
+  agotado: 'Agotado',
+  proximamente: 'Próximamente',
+}
+
+// Convierte 'AAAA-MM-DD' a fecha local (evita desfases por zona horaria)
+const aFecha = (iso) => {
+  const [a, m, d] = iso.split('-').map(Number)
+  return new Date(a, m - 1, d)
+}
+
+// Oculta eventos pasados, ordena por fecha y prepara los textos
+const fechasVisibles = computed(() => {
+  const hoy = new Date()
+  hoy.setHours(0, 0, 0, 0)
+
+  return fechas
+    .map((f) => ({ ...f, _f: aFecha(f.fecha) }))
+    .filter((f) => f._f >= hoy)
+    .sort((a, b) => a._f - b._f)
+    .map((f) => ({
+      ...f,
+      dia: f._f.getDate(),
+      mes: f._f.toLocaleDateString('es-CL', { month: 'short' }).replace('.', ''),
+      fechaLarga: f._f.toLocaleDateString('es-CL', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }),
+    }))
+})
 
 const equipo = [
   { nombre: 'Diego González', descripcion: 'Descripción breve del integrante.', foto: '/img/emojis/kizu_emoji1.webp' },
@@ -200,13 +258,42 @@ onBeforeUnmount(() => clearInterval(temporizador))
       <!-- PRÓXIMAS FECHAS -->
       <section id="fechas" class="seccion alterna">
         <h2>Próximas fechas</h2>
-        <ul class="fechas">
-          <li v-for="f in fechas" :key="f.nombre + f.fecha">
-            <a :href="f.href" target="_blank" rel="noopener">
+
+        <p v-if="!fechasVisibles.length" class="vacio">
+          Aún no hay fechas confirmadas. Síguenos en redes para enterarte primero.
+        </p>
+
+        <ul v-else class="fechas">
+          <li
+            v-for="(f, i) in fechasVisibles"
+            :key="f.nombre + f.fecha"
+            class="tarjeta"
+            :class="{ destacada: i === 0, agotada: f.estado === 'agotado' }"
+          >
+            <div class="flyer">
               <img :src="f.flyer" :alt="`Flyer de ${f.nombre}`" loading="lazy" />
+              <time class="calendario" :datetime="f.fecha">
+                <strong>{{ f.dia }}</strong>
+                <span>{{ f.mes }}</span>
+              </time>
+            </div>
+
+            <div class="info">
+              <span class="estado" :class="f.estado">{{ etiquetas[f.estado] }}</span>
               <h3>{{ f.nombre }}</h3>
-              <p>{{ f.lugar }} · {{ f.fecha }}</p>
-            </a>
+              <p class="fecha-larga">{{ f.fechaLarga }}, {{ f.hora }} h</p>
+              <p>{{ f.lugar }}</p>
+              <p>{{ f.precio }}</p>
+              <a
+                v-if="f.estado === 'disponible'"
+                class="boton"
+                :href="f.href"
+                target="_blank"
+                rel="noopener"
+              >
+                Comprar entradas
+              </a>
+            </div>
           </li>
         </ul>
       </section>
@@ -424,15 +511,94 @@ ul { list-style: none; margin: 0; padding: 0; }
 .eventos img { max-height: 5rem; width: auto; }
 
 /* Fechas */
+/* ---------- Próximas fechas ---------- */
+.vacio { text-align: center; color: var(--texto-suave); }
+
+/* Celular: carrusel horizontal con scroll */
 .fechas {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scroll-snap-type: x mandatory;
 }
-.fechas a { text-decoration: none; }
-.fechas img { width: 100%; border-radius: var(--radio); }
-.fechas h3 { margin: 0.75rem 0 0.25rem; font-size: 1.2rem; }
-.fechas p { margin: 0; color: var(--texto-suave); }
+
+.tarjeta {
+  flex: 0 0 78%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.tarjeta:hover { border-color: var(--acento); transform: translateY(-3px); }
+
+.flyer { position: relative; }
+.flyer img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.agotada .flyer img { filter: grayscale(1) brightness(0.7); }
+
+/* Fecha con diseño de calendario */
+.calendario {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: grid;
+  justify-items: center;
+  min-width: 3.25rem;
+  padding: 0.4rem 0.5rem;
+  line-height: 1.1;
+  text-align: center;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--acento);
+  border-radius: 8px;
+}
+.calendario strong { font-size: 1.4rem; }
+.calendario span { font-size: 0.8rem; color: var(--texto-suave); text-transform: capitalize; }
+
+.info { display: grid; gap: 0.35rem; align-content: start; padding: 1rem; }
+.info h3 { margin: 0; font-size: 1.2rem; }
+.info p { margin: 0; color: var(--texto-suave); }
+.fecha-larga::first-letter { text-transform: uppercase; }
+.info .boton { justify-self: start; margin-top: 0.5rem; }
+
+/* Etiqueta de estado */
+.estado {
+  justify-self: start;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+.estado.disponible { color: #6ee7a8; }
+.estado.agotado { color: #ff8a8a; }
+.estado.proximamente { color: var(--acento); }
+
+/* Tablet y escritorio: cuadrícula con el próximo evento destacado */
+@media (min-width: 768px) {
+  .fechas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.5rem;
+    overflow: visible;
+  }
+  .tarjeta { flex: none; }
+
+  .tarjeta.destacada { grid-column: 1 / -1; flex-direction: row; }
+  .tarjeta.destacada .flyer { flex: 0 0 min(24rem, 40%); }
+  .tarjeta.destacada .info { align-content: center; padding: 2rem; }
+  .tarjeta.destacada h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta { transition: none; }
+  .tarjeta:hover { transform: none; }
+}
 
 /* Equipo */
 .equipo {
