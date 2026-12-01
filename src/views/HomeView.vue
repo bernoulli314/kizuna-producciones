@@ -19,7 +19,7 @@ const slides = [
     imagenMovil: '/img/slides/kzn_2806.png',
   },
   { titulo: 'Spooky Yokai 2026', texto: 'El Kizuna más aterrador volvió en su tercera SpoOOooKy versión', imagen: '/img/slides/slide_yokai.webp',
-    imagenMovil: '/img/slides/yokai_movil.png',
+    imagenMovil: '/img/slides/yokai_movil.webp',
    },
   { titulo: 'KizunaFonda 2026', texto: 'Tikitikitiii, volvimos con el evento más geek de fiestas patrias, esta vez en Parque Pedro de Valdivia', imagen: '/img/slides/slide_fonda.webp' },
   { titulo: 'Paseo Artsuki vuelve muy pronto', texto: 'Artistas, ilustradores y creatividad.', imagen: '/img/slides/slide_artsuki.webp' },
