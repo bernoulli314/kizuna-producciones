@@ -14,7 +14,9 @@ const slides = [
   {
     titulo: '¿Feria Navideña? ¿Kizuna Feria Navideña?',
     texto:
-      'Se vienen cositas (?)', imagen: '/img/slides/slide_proximamente.webp'
+      'Se vienen cositas (?)',
+    imagen: '/img/slides/slide_proximamente.webp',
+    imagenMovil: '/img/slides/slide_proximamente.webp',
   },
   { titulo: 'Spooky Yokai 2026', texto: 'El Kizuna más aterrador volvió en su tercera SpoOOooKy versión', imagen: '/img/slides/slide_yokai.webp' },
   { titulo: 'KizunaFonda 2026', texto: 'Tikitikitiii, volvimos con el evento más geek de fiestas patrias, esta vez en Parque Pedro de Valdivia', imagen: '/img/slides/slide_fonda.webp' },
@@ -154,7 +156,11 @@ onBeforeUnmount(() => clearInterval(temporizador))
             :key="s.titulo"
             class="slide"
             :class="{ activa: i === actual }"
-            :style="s.imagen ? { backgroundImage: `url(${s.imagen})` } : {}"
+            :style="{
+              '--img': s.imagen ? `url(${s.imagen})` : 'none',
+              '--img-movil': s.imagenMovil ? `url(${s.imagenMovil})` : (s.imagen ? `url(${s.imagen})` : 'none'),
+              '--pos': s.posicion || 'center',
+            }"
             :aria-hidden="i !== actual"
             >
             <div class="slide-texto">
@@ -338,6 +344,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.5s ease, visibility 0.5s;
+  background-image: var(--img);
+  background-position: var(--pos);
 }
 .slide.activa { opacity: 1; visibility: visible; }
 
@@ -498,4 +506,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   .slide { transition: none; }
 }
+
+@media (max-width: 767px) {
+  .slide { background-image: var(--img-movil); }
+}
+
 </style>
