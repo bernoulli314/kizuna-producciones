@@ -35,18 +35,18 @@ const eventos = [
 
 const fechas = [
   {
-    nombre: 'Kizuna Frost',
-    lugar: 'Espacio El Faro',
-    fecha: '28 de junio de 2026',
-    flyer: '/img/kzn_2806.png',
-    href: 'https://www.portaldisc.com/evento/kizunafestespacioelfaro1',
+    nombre: 'Kizuna Spooky Yokai 2026',
+    lugar: 'Parque Pedro de Valdivia, La Serena',
+    fecha: '31 de octubre de 2026',
+    flyer: '/img/eventos/yokai2026.webp',
+    href: 'https://portaldisc.com/evento/spookyyokai2026',
   },
 ]
 
 const equipo = [
-  { nombre: 'Nombre integrante', descripcion: 'Descripción breve del integrante.', foto: '/img/maki.png' },
-  { nombre: 'Nombre integrante', descripcion: 'Descripción breve del integrante.', foto: '/img/maki.png' },
-  { nombre: 'Nombre integrante', descripcion: 'Descripción breve del integrante.', foto: '/img/maki.png' },
+  { nombre: 'Diego González', descripcion: 'Descripción breve del integrante.', foto: '/img/emojis/kizu_emoji1.webp' },
+  { nombre: 'Javiera Barrera', descripcion: 'Descripción breve del integrante.', foto: '/img/emojis/kizu_emoji1.webp' },
+  { nombre: 'Vicente Fernández', descripcion: 'Descripción breve del integrante.', foto: '/img/emojis/kizu_emoji1.webp' },
 ]
 
 const redes = [
