@@ -1,9 +1,0 @@
-@use '../abstracts/variables' as v;
-
-body{
-    background-color: v.$color-fondo;
-
-    color: v.$color-texto;
-    font-family: v.$fuente-general;
-
-}
