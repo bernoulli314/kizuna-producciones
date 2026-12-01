@@ -16,13 +16,13 @@ const slides = [
     texto:
       'Se vienen cositas (?)',
     imagen: '/img/slides/slide_proximamente.webp',
-    imagenMovil: '/img/slides/kzn_2806.png',
+    imagenMovil: '/img/slides/slide_proximamente_movil.webp',
   },
   { titulo: 'Spooky Yokai 2026', texto: 'El Kizuna más aterrador volvió en su tercera SpoOOooKy versión', imagen: '/img/slides/slide_yokai.webp',
     imagenMovil: '/img/slides/slide_yokai_movil.webp',
    },
-  { titulo: 'KizunaFonda 2026', texto: 'Tikitikitiii, volvimos con el evento más geek de fiestas patrias, esta vez en Parque Pedro de Valdivia', imagen: '/img/slides/slide_fonda.webp' },
-  { titulo: 'Paseo Artsuki vuelve muy pronto', texto: 'Artistas, ilustradores y creatividad.', imagen: '/img/slides/slide_artsuki.webp' },
+  { titulo: 'KizunaFonda 2026', texto: 'Tikitikitiii, volvimos con el evento más geek de fiestas patrias, esta vez en Parque Pedro de Valdivia', imagen: '/img/slides/slide_fonda.webp', imagenMovil: '/img/slides/slide_fonda_movil.webp' },
+  { titulo: 'Paseo Artsuki vuelve muy pronto', texto: 'Artistas, ilustradores y creatividad.', imagen: '/img/slides/slide_artsuki.webp', imagenMovil: '/img/slides/slide_artsuki_movil.webp' },
 ]
 
 const eventos = [
