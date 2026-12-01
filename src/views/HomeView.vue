@@ -26,11 +26,11 @@ const slides = [
 ]
 
 const eventos = [
-  { nombre: 'Kizuna Fest', logo: '/img/logo-kizuna.svg', href: '#' },
-  { nombre: 'Koreanity', logo: '/img/koreanity.svg', href: '#' },
-  { nombre: 'Artsuki', logo: '/img/artsuki.svg', href: '#' },
-  { nombre: 'Rewindverso', logo: '/img/rewindverso.svg', href: '#' },
-  { nombre: 'R4', logo: '/img/r4.svg', href: '#' },
+  { nombre: 'Kizuna Fest', logo: '/img/logo-kizuna.svg', href: 'https://www.instagram.com/kizunafest.cl/' },
+  { nombre: 'Koreanity', logo: '/img/koreanity.svg', href: 'https://www.instagram.com/koreanity.cl/' },
+  { nombre: 'Artsuki', logo: '/img/logo-artsuki.svg', href: 'https://www.instagram.com/artsuki.cl/' },
+  { nombre: 'Rewindverso', logo: '/img/rewindverso.svg', href: 'https://www.instagram.com/rewindverso.cl/' },
+  { nombre: 'R4', logo: '/img/r4.svg', href: 'https://www.instagram.com/r4rock.cl/' },
 ]
 
 const fechas = [
