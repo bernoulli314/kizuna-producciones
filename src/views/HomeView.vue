@@ -46,14 +46,14 @@ const fechas = [
   },
   // Ejemplos para que veas los distintos estados: reemplázalos por tus eventos reales
   {
-    nombre: '????',
-    lugar: 'Lugar por confirmar',
+    nombre: 'FRIKIFERIA NAVIDEÑA 2026',
+    lugar: 'Plaza Gabriela Mistral, La Serena',
     fecha: '2026-12-19',
     hora: '15:00',
     precio: 'ENTRADA LIBERADA',
-    estado: 'proximamente',
-    flyer: '/img/eventos/proximamente.webp',
-    href: 'https://portaldisc.com/evento/spookyyokai2026',
+    estado: 'disponible',
+    flyer: '/img/eventos/kizuna_navidad_2026.webp',
+    href: 'https://www.instagram.com/p/Dg8U44Lt2xZ/',
   },
 ]
 
