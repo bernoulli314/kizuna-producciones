@@ -14,8 +14,8 @@ const slides = [
   {
     titulo: 'KIZUNA SHOWTIME',
     texto: '¿Qué es lo que se viene? ¡Prepárate para un espectáculo que te dejará sin aliento!',
-    imagen: '/img/slides/slide_frikiferia.webp',
-    imagenMovil: '/img/slides/slide_frikiferia_movil.webp',
+    imagen: '/img/slides/slide_showtime.webp',
+    imagenMovil: '/img/slides/slide_showtime_movil.webp',
   },
   {
     titulo: 'FRIKIFERIA NAVIDEÑA 2026',
@@ -42,14 +42,14 @@ const eventos = [
 
 const fechas = [
   {
-    nombre: 'Kizuna Spooky Yokai 2026',
+    nombre: 'KizunaFest: SHOWTIME',
     lugar: 'Parque Pedro de Valdivia, La Serena',
-    fecha: '2026-10-31',
+    fecha: '2027-01-24',
     hora: '12:00',
     precio: 'Desde $8.000',
     estado: 'disponible',
-    flyer: '/img/eventos/yokai2026.webp',
-    href: 'https://portaldisc.com/evento/spookyyokai2026',
+    flyer: '/img/eventos/showtime2027.webp',
+    href: 'https://portaldisc.com/evento/kizunashowtime2027',
   },
   // Ejemplos para que veas los distintos estados: reemplázalos por tus eventos reales
   {
