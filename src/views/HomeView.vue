@@ -12,13 +12,20 @@ const enlaces = [
 
 const slides = [
   {
-    titulo: '¿Feria Navideña? ¿Kizuna Feria Navideña?',
-    texto:
-      'Se vienen cositas (?)',
-    imagen: '/img/slides/slide_proximamente.webp',
-    imagenMovil: '/img/slides/slide_proximamente_movil.webp',
+    titulo: 'KIZUNA SHOWTIME',
+    texto: '¿Qué es lo que se viene? ¡Prepárate para un espectáculo que te dejará sin aliento!',
+    imagen: '/img/slides/slide_frikiferia.webp',
+    imagenMovil: '/img/slides/slide_frikiferia_movil.webp',
   },
-  { titulo: 'Spooky Yokai 2026', texto: 'El Kizuna más aterrador volvió en su tercera SpoOOooKy versión', imagen: '/img/slides/slide_yokai.webp',
+  {
+    titulo: 'FRIKIFERIA NAVIDEÑA 2026',
+    texto: 'La feria más friki de la región llega con todo para celebrar la navidad',
+    imagen: '/img/slides/slide_frikiferia.webp',
+    imagenMovil: '/img/slides/slide_frikiferia_movil.webp',
+  },
+  { titulo: 'Spooky Yokai 2026',
+    texto: 'El Kizuna más aterrador volvió en su tercera SpoOOooKy versión', 
+    imagen: '/img/slides/slide_yokai.webp',
     imagenMovil: '/img/slides/slide_yokai_movil.webp',
    },
   { titulo: 'KizunaFonda 2026', texto: 'Tikitikitiii, volvimos con el evento más geek de fiestas patrias, esta vez en Parque Pedro de Valdivia', imagen: '/img/slides/slide_fonda.webp', imagenMovil: '/img/slides/slide_fonda_movil.webp' },
@@ -51,7 +58,7 @@ const fechas = [
     fecha: '2026-12-19',
     hora: '15:00',
     precio: 'ENTRADA LIBERADA',
-    estado: 'disponible',
+    estado: 'gratis',
     flyer: '/img/eventos/kizuna_navidad_2026.webp',
     href: 'https://www.instagram.com/p/Dg8U44Lt2xZ/',
   },
@@ -61,6 +68,7 @@ const etiquetas = {
   disponible: 'Entradas disponibles',
   agotado: 'Agotado',
   proximamente: 'Próximamente',
+  gratis: 'Entrada liberada',
 }
 
 // Convierte 'AAAA-MM-DD' a fecha local (evita desfases por zona horaria)
