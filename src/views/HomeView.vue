@@ -46,7 +46,7 @@ const fechas = [
     lugar: 'Parque Pedro de Valdivia, La Serena',
     fecha: '2027-01-24',
     hora: '12:00',
-    precio: 'Desde $8.000',
+    precio: 'Desde $5.000',
     estado: 'disponible',
     flyer: '/img/eventos/showtime2027.webp',
     href: 'https://portaldisc.com/evento/kizunashowtime2027',
