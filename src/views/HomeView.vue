@@ -327,8 +327,7 @@ onBeforeUnmount(() => clearInterval(temporizador))
 
     <!-- PIE DE PÁGINA -->
     <footer class="pie">
-      <img class="logo-pie" src="/img/logo-kizuna.svg" alt="Logo KIZUNA" />
-
+      
       <div>
         <h3>Síguenos en:</h3>
         <div class="iconos">
