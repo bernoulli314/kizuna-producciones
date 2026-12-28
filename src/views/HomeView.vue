@@ -242,18 +242,6 @@ onBeforeUnmount(() => clearInterval(temporizador))
         </div>
       </section>
 
-      <!-- NUESTROS EVENTOS -->
-      <section id="eventos" class="seccion">
-        <h2>Nuestros eventos</h2>
-        <ul class="eventos">
-          <li v-for="ev in eventos" :key="ev.nombre">
-            <a :href="ev.href" :aria-label="ev.nombre">
-              <img :src="ev.logo" :alt="`Logo ${ev.nombre}`" loading="lazy" />
-            </a>
-          </li>
-        </ul>
-      </section>
-
       <!-- PRÓXIMAS FECHAS -->
       <section id="fechas" class="seccion alterna">
         <h2>Próximas fechas</h2>
@@ -300,12 +288,12 @@ onBeforeUnmount(() => clearInterval(temporizador))
       <!-- INSTAGRAM FEED -->
       <section id="redes" class="seccion">
         <h2>
-          Síguenos en Instagram
+          Síguenos en Instagram @
           <a
             href="https://www.instagram.com/kizunafest.cl/"
             target="_blank"
             rel="noopener"
-          >@kizunafest.cl</a>
+          >kizunafest.cl</a>
         </h2>
         <InstagramFeed />
       </section>
@@ -318,6 +306,18 @@ onBeforeUnmount(() => clearInterval(temporizador))
             <img :src="m.foto" :alt="`Foto de ${m.nombre}`" loading="lazy" />
             <h3>{{ m.nombre }}</h3>
             <p>{{ m.descripcion }}</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- NUESTROS EVENTOS -->
+      <section id="eventos" class="seccion">
+        <h2>Nuestros eventos</h2>
+        <ul class="eventos">
+          <li v-for="ev in eventos" :key="ev.nombre">
+            <a :href="ev.href" :aria-label="ev.nombre">
+              <img :src="ev.logo" :alt="`Logo ${ev.nombre}`" loading="lazy" />
+            </a>
           </li>
         </ul>
       </section>
