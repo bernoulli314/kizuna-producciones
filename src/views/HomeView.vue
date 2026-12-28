@@ -330,14 +330,6 @@ onBeforeUnmount(() => clearInterval(temporizador))
       <img class="logo-pie" src="/img/logo-kizuna.svg" alt="Logo KIZUNA" />
 
       <div>
-        <h3>Enlaces</h3>
-        <a href="#inicio">Inicio</a>
-        <a href="#fechas">Próximas fechas</a>
-        <a href="#eventos">Nuestros Eventos</a>
-        <a href="#contacto">Contacto</a>
-      </div>
-
-      <div>
         <h3>Síguenos en:</h3>
         <div class="iconos">
           <a
