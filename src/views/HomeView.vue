@@ -239,7 +239,7 @@ onBeforeUnmount(() => clearInterval(temporizador))
 
       <!-- PRÓXIMAS FECHAS -->
       <section id="fechas" class="seccion alterna">
-        <h2>Próximas fechas</h2>
+        <h2>Próximos eventos</h2>
 
         <p v-if="!fechasVisibles.length" class="vacio">
           Aún no hay fechas confirmadas. Síguenos en redes para enterarte primero.
@@ -659,6 +659,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .logo-pie { height: 3rem; width: auto; }
 .pie h3 { text-align: left; margin: 0 0 0.5rem; font-size: 1rem; }
 .pie div a {
+  text-align: left;
   display: block;
   padding: 0.25rem 0;
   color: var(--texto-suave);
