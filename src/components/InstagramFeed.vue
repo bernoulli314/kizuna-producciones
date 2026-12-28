@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
   position: relative;
   display: block;
   overflow: hidden;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   background: var(--fondo-alterno);
   border-radius: var(--radio);
 }
