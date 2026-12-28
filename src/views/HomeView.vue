@@ -288,8 +288,8 @@ onBeforeUnmount(() => clearInterval(temporizador))
       <!-- INSTAGRAM FEED -->
       <section id="redes" class="seccion">
         <h2>
-          Síguenos en Instagram @
-          <a
+          Síguenos en Instagram
+          @<a
             href="https://www.instagram.com/kizunafest.cl/"
             target="_blank"
             rel="noopener"
