@@ -6,9 +6,7 @@ import InstagramFeed from '../components/InstagramFeed.vue'
 
 <template>
     <div>
-        <header class="cabecera">
-        </header>
-
+        
         <main class="main-content">
             <router-view/>
             
