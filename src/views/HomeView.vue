@@ -175,7 +175,6 @@ onBeforeUnmount(() => clearInterval(temporizador))
   <div class="home">
     <!-- ENCABEZADO -->
     <header class="cabecera">
-
       <button
         class="burger"
         :aria-expanded="menuAbierto"
@@ -185,6 +184,10 @@ onBeforeUnmount(() => clearInterval(temporizador))
       >
         <span></span><span></span><span></span>
       </button>
+
+      <a href="#inicio" class="logo" @click="cerrarMenu">
+        <img src="/img/logo-kizuna.svg" alt="Logo KIZUNA Producciones" />
+      </a>
 
       <nav id="menu-principal" :class="{ abierto: menuAbierto }" aria-label="Principal">
         <a v-for="e in enlaces" :key="e.href" :href="e.href" @click="cerrarMenu">{{ e.texto }}</a>
@@ -327,7 +330,7 @@ onBeforeUnmount(() => clearInterval(temporizador))
 
     <!-- PIE DE PÁGINA -->
     <footer class="pie">
-      
+
       <div>
         <h3>Síguenos en:</h3>
         <div class="iconos">
@@ -377,21 +380,22 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
 
-/* ---------- Cabecera (móvil primero) ---------- */
+/* ---------- Cabecera: celular ---------- */
 .cabecera {
   position: sticky;
   top: 0;
   z-index: 10;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* botón | logo | espacio vacío */
   align-items: center;
-  justify-content: space-between;
   padding: 0.75rem 1rem;
-  background: var(--fondo);
+  background: var(--fondo-header, var(--fondo));
   border-bottom: 1px solid var(--borde);
 }
-.logo img { height: 2.5rem; width: auto; }
 
 .burger {
+  grid-column: 1;
+  justify-self: start;
   display: grid;
   gap: 5px;
   padding: 0.6rem;
@@ -402,6 +406,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .burger span { display: block; width: 1.4rem; height: 2px; background: var(--texto); }
 
+.logo { grid-column: 2; }
+.logo img {
+  display: block;
+  height: clamp(2.5rem, 8vw, 4rem);
+  width: auto;
+}
+
 .cabecera nav {
   display: none;
   position: absolute;
@@ -409,7 +420,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   left: 0;
   right: 0;
   flex-direction: column;
-  background: var(--fondo);
+  background: var(--fondo-header, var(--fondo));
   border-bottom: 1px solid var(--borde);
 }
 .cabecera nav.abierto { display: flex; }
@@ -419,6 +430,29 @@ ul { list-style: none; margin: 0; padding: 0; }
   border-top: 1px solid var(--borde);
 }
 .cabecera nav a:hover { color: var(--acento); }
+
+/* ---------- Cabecera: escritorio ---------- */
+@media (min-width: 768px) {
+  .cabecera {
+    display: flex;
+    justify-content: flex-start;
+    gap: 2rem;
+    padding: 0.75rem 2rem;
+  }
+
+  .burger { display: none; }
+  .logo { grid-column: auto; }
+
+  .cabecera nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    gap: 1.5rem;
+    background: none;
+    border: 0;
+  }
+  .cabecera nav a { padding: 0.5rem 0; border: 0; }
+}
 
 /* ---------- Carrusel ---------- */
 .hero {
