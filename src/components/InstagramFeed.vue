@@ -8,11 +8,68 @@ const URL_FEED =
 
 const PERFIL = 'https://www.instagram.com/kizunafest.cl/'
 
+// Cada cuántos milisegundos avanza un post (3000 = 3 segundos)
+const INTERVALO_MS = 3000
+
 const posts = ref([])
 const estado = ref('cargando') // 'cargando' | 'listo' | 'error'
 const pista = ref(null)
+const pausado = ref(false)
 
 let controlador = null
+let temporizador = null
+let reanudar = null
+
+/* ---------- Movimiento: de a un post ---------- */
+
+// Ancho de un post + el espacio entre posts
+const paso = () => {
+  const el = pista.value
+  const primero = el?.firstElementChild
+  if (!primero) return 0
+  const espacio = parseFloat(getComputedStyle(el).columnGap) || 0
+  return primero.getBoundingClientRect().width + espacio
+}
+
+const alFinal = () => {
+  const el = pista.value
+  return el.scrollLeft + el.clientWidth >= el.scrollWidth - 2
+}
+
+const siguiente = () => {
+  const el = pista.value
+  if (!el) return
+  if (alFinal()) el.scrollTo({ left: 0, behavior: 'smooth' }) // vuelve al inicio
+  else el.scrollBy({ left: paso(), behavior: 'smooth' })
+}
+
+const anterior = () => {
+  const el = pista.value
+  if (!el) return
+  if (el.scrollLeft <= 2) el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' }) // salta al final
+  else el.scrollBy({ left: -paso(), behavior: 'smooth' })
+}
+
+/* ---------- Avance automático ---------- */
+
+const iniciarAutoplay = () => {
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (sinMovimiento) return
+  temporizador = setInterval(() => {
+    if (!pausado.value) siguiente()
+  }, INTERVALO_MS)
+}
+
+// En celular: pausa mientras el dedo toca y retoma unos segundos después
+const alTocar = () => {
+  pausado.value = true
+  clearTimeout(reanudar)
+}
+const alSoltar = () => {
+  reanudar = setTimeout(() => (pausado.value = false), 4000)
+}
+
+/* ---------- Carga de datos ---------- */
 
 onMounted(async () => {
   controlador = new AbortController()
@@ -22,18 +79,17 @@ onMounted(async () => {
     const datos = await resp.json()
     posts.value = datos.posts ?? []
     estado.value = posts.value.length ? 'listo' : 'error'
+    if (estado.value === 'listo') iniciarAutoplay()
   } catch (e) {
     if (e.name !== 'AbortError') estado.value = 'error'
   }
 })
 
-onBeforeUnmount(() => controlador?.abort())
-
-// Flechas (solo visibles en pantallas grandes)
-const mover = (direccion) => {
-  const pasos = pista.value?.clientWidth * 0.8 || 300
-  pista.value?.scrollBy({ left: direccion * pasos, behavior: 'smooth' })
-}
+onBeforeUnmount(() => {
+  controlador?.abort()
+  clearInterval(temporizador)
+  clearTimeout(reanudar)
+})
 </script>
 
 <template>
@@ -45,8 +101,17 @@ const mover = (direccion) => {
       <a :href="PERFIL" target="_blank" rel="noopener">Míralas directamente en Instagram</a>.
     </p>
 
-    <div v-else class="marco">
-      <button class="flecha izq" aria-label="Publicaciones anteriores" @click="mover(-1)">‹</button>
+    <div
+      v-else
+      class="marco"
+      @mouseenter="pausado = true"
+      @mouseleave="pausado = false"
+      @focusin="pausado = true"
+      @focusout="pausado = false"
+      @touchstart.passive="alTocar"
+      @touchend.passive="alSoltar"
+    >
+      <button class="flecha izq" aria-label="Publicaciones anteriores" @click="anterior">‹</button>
 
       <ul ref="pista" class="pista">
         <li v-for="p in posts" :key="p.id" class="item">
@@ -63,7 +128,7 @@ const mover = (direccion) => {
         </li>
       </ul>
 
-      <button class="flecha der" aria-label="Publicaciones siguientes" @click="mover(1)">›</button>
+      <button class="flecha der" aria-label="Publicaciones siguientes" @click="siguiente">›</button>
     </div>
   </div>
 </template>
@@ -76,14 +141,19 @@ const mover = (direccion) => {
 .marco { position: relative; }
 
 .pista {
+  position: relative;
   display: flex;
   gap: 0.75rem;
   margin: 0;
-  padding: 0 0 0.5rem;
+  padding: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   list-style: none;
+  /* Oculta la barra de desplazamiento (el carrusel sigue siendo deslizable) */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+.pista::-webkit-scrollbar { display: none; }
 
 .item { flex: 0 0 70%; scroll-snap-align: start; }
 
