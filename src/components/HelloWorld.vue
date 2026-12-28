@@ -6,16 +6,12 @@ import InstagramFeed from '../components/InstagramFeed.vue'
 
 <template>
     <div>
-        
+
         <main class="main-content">
             <router-view/>
             
         </main>
-
-        <footer class="footer">
-            <p>KIZUNA PRODUCCIONES
-            </p>
-        </footer>
+        
     </div>
 </template>
 
