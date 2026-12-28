@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import InstagramFeed from '../components/InstagramFeed.vue'
+import { redes } from '../data/redes'
 
 /* ---------- Datos (edita aquí el contenido) ---------- */
 const enlaces = [
@@ -104,12 +105,6 @@ const equipo = [
   { nombre: 'Diego González', descripcion: 'Descripción breve del integrante.', foto: '/img/emojis/kizu_emoji1.webp' },
   { nombre: 'Javiera Barrera', descripcion: 'Descripción breve del integrante.', foto: '/img/emojis/kizu_emoji1.webp' },
   { nombre: 'Vicente Fernández', descripcion: 'Descripción breve del integrante.', foto: '/img/emojis/kizu_emoji1.webp' },
-]
-
-const redes = [
-  { nombre: 'Instagram', href: 'https://www.instagram.com/kizunafest.cl/' },
-  { nombre: 'TikTok', href: 'https://www.tiktok.com/@kizunafest.cl' },
-  { nombre: 'YouTube', href: 'https://www.youtube.com/@KIZUNAFEST' },
 ]
 
 const anio = new Date().getFullYear()
@@ -286,7 +281,7 @@ onBeforeUnmount(() => clearInterval(temporizador))
       </section>
 
       <!-- INSTAGRAM FEED -->
-      <section id="redes" class="seccion">
+      <section id="instagram" class="seccion">
         <h2>
           Síguenos en Instagram
           @<a
@@ -337,16 +332,28 @@ onBeforeUnmount(() => clearInterval(temporizador))
       <div>
         <h3>Enlaces</h3>
         <a href="#inicio">Inicio</a>
-        <a href="#eventos">Eventos</a>
         <a href="#fechas">Próximas fechas</a>
+        <a href="#eventos">Nuestros Eventos</a>
         <a href="#contacto">Contacto</a>
       </div>
 
       <div>
-        <h3>Nuestras redes</h3>
-        <a v-for="r in redes" :key="r.nombre" :href="r.href" target="_blank" rel="noopener">
-          {{ r.nombre }}
-        </a>
+        <h3>Síguenos en:</h3>
+        <div class="iconos">
+          <a
+            v-for="r in redes"
+            :key="r.nombre"
+            :href="r.href"
+            target="_blank"
+            rel="noopener"
+            :aria-label="r.nombre"
+            :title="r.nombre"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path :d="r.icono" />
+            </svg>
+          </a>
+        </div>
       </div>
 
       <p class="copy">© {{ anio }} KIZUNA Producciones. Todos los derechos reservados.</p>
@@ -681,6 +688,31 @@ ul { list-style: none; margin: 0; padding: 0; }
   .eventos { grid-template-columns: repeat(5, 1fr); }
   .pie { grid-template-columns: 1.5fr 1fr 1fr; align-items: start; padding: 3rem 2rem 1.5rem; }
   .copy { grid-column: 1 / -1; }
+}
+
+.iconos {
+  display: flex;
+  gap: 0.75rem;
+}
+.pie .iconos a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--texto-suave);
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  transition: color 0.2s, border-color 0.2s;
+}
+.pie .iconos a:hover {
+  color: var(--acento);
+  border-color: var(--acento);
+}
+.iconos svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: currentColor;
 }
 
 @media (prefers-reduced-motion: reduce) {
