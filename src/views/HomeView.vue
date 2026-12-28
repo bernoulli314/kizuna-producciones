@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import InstagramFeed from '../components/InstagramFeed.vue'
 
 /* ---------- Datos (edita aquí el contenido) ---------- */
 const enlaces = [
@@ -294,6 +295,12 @@ onBeforeUnmount(() => clearInterval(temporizador))
             </div>
           </li>
         </ul>
+      </section>
+
+      <!-- INSTAGRAM FEED -->
+      <section id="redes" class="seccion">
+        <h2>Síguenos en redes</h2>
+        <InstagramFeed />
       </section>
 
       <!-- SOBRE NOSOTROS -->

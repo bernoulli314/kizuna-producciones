@@ -1,5 +1,7 @@
 <script setup>
 
+import InstagramFeed from '../components/InstagramFeed.vue'
+
 </script>
 
 <template>
@@ -16,7 +18,7 @@
         </main>
 
         <footer class="footer">
-            <p>KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST
+            <p>KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST
             </p>
         </footer>
     </div>
