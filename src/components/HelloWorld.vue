@@ -7,9 +7,6 @@ import InstagramFeed from '../components/InstagramFeed.vue'
 <template>
     <div>
         <header class="cabecera">
-            <a href="inicio" class="logo" @click="cerrarMenu">
-                <img src="/img/logo-kizuna.svg" alt="Logo KIZUNA Producciones" />
-            </a>
         </header>
 
         <main class="main-content">
