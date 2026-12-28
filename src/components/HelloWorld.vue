@@ -18,7 +18,7 @@ import InstagramFeed from '../components/InstagramFeed.vue'
         </main>
 
         <footer class="footer">
-            <p>KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST-KIZUNAFEST
+            <p>KIZUNA PRODUCCIONES
             </p>
         </footer>
     </div>
