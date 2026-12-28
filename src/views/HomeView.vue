@@ -649,9 +649,9 @@ ul { list-style: none; margin: 0; padding: 0; }
   border-top: 1px solid var(--borde);
 }
 .logo-pie { height: 3rem; width: auto; }
-.pie h3 { text-align: left; margin: 0 0 0.5rem; font-size: 1rem; }
+.pie h3 { text-align: center; margin: 0 0 0.5rem; font-size: 1rem; }
 .pie div a {
-  text-align: left;
+  text-align: center;
   display: block;
   padding: 0.25rem 0;
   color: var(--texto-suave);
