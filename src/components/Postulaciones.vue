@@ -57,19 +57,27 @@ const esExterno = (url) => /^https?:\/\//.test(url)
 <style scoped>
 /* Usa las variables de color definidas en HomeView (.home) */
 .cuadros {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Celda: 2 por fila en celular */
+.cuadros li {
+  display: flex;
+  flex: 0 1 calc(50% - 0.5rem);
+}
+
 .cuadro {
+  box-sizing: border-box;
+  flex: 1; /* ocupa todo el alto de su celda, sin usar height */
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 100%;
   padding: 1.5rem 1rem;
   text-align: center;
   text-decoration: none;
@@ -133,10 +141,8 @@ const esExterno = (url) => /^https?:\/\//.test(url)
 }
 
 @media (min-width: 768px) {
-  .cuadros {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
+  .cuadros { gap: 1.5rem; }
+  .cuadros li { flex-basis: calc((100% - 3rem) / 3); }
   .cuadro { padding: 2rem 1.5rem; }
   .cuadro img { width: 5rem; height: 5rem; }
 }
