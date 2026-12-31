@@ -19,8 +19,8 @@ const postulaciones = [
 
 // Datos de contacto: reemplaza los X por tu número real
 const DM_INSTAGRAM = 'https://ig.me/m/kizunafest.cl'
-const TELEFONO_TEXTO = '+56 9 XXXX XXXX' // como se ve en pantalla
-const TELEFONO_WA = '569XXXXXXXX' // solo números, con código de país y sin +
+const TELEFONO_TEXTO = '+56 9 2765 0539' // como se ve en pantalla
+const TELEFONO_WA = '56927650539' // solo números, con código de país y sin +
 
 // Los enlaces a otros sitios abren en pestaña nueva; los internos (#...) no
 const esExterno = (url) => /^https?:\/\//.test(url)
@@ -42,6 +42,8 @@ const esExterno = (url) => /^https?:\/\//.test(url)
         </a>
       </li>
     </ul>
+
+    <span></span><span></span><span></span>
 
     <p class="contacto-info">
       Para más información, escríbenos al
