@@ -18,7 +18,7 @@ const enlaces = [
 const slides = [
   {
     titulo: 'NOELIA LESTANI LLEGA A KIZUNA SHOWTIME',
-    texto: '¡La voz de Pomni de Digital Circus llega por primera vez a La Serena el domingo 24 de Enero! Entradas a través de PortalDisc.',
+    texto: '¡La voz de Pomni llega por primera vez a La Serena el domingo 24 de Enero!',
     imagen: '/img/slides/slide_lestani.webp',
     imagenMovil: '/img/slides/slide_lestani_movil.webp',
     enlace: 'https://portaldisc.com/evento/kizunashowtime2027',
@@ -26,7 +26,7 @@ const slides = [
   },
   {
     titulo: 'KIZUNA SHOWTIME: PREVENTA 1 ACTIVA',
-    texto: '¡Ya están disponibles las entradas para Kizuna Showtime 2027! No te quedes fuera del EVENTO DEL VERANO. Entradas a través de PortalDisc.',
+    texto: '¡Ya están disponibles las entradas para Kizuna Showtime 2027! No te quedes fuera del EVENTO DEL VERANO.',
     imagen: '/img/slides/slide_showtime.webp',
     imagenMovil: '/img/slides/slide_showtime_movil.webp',
     enlace: 'https://portaldisc.com/evento/kizunashowtime2027',
