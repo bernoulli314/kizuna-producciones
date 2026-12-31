@@ -18,6 +18,7 @@ const slides = [
     texto: '¡La voz de Pomni de Digital Circus llega por primera vez a La Serena el domingo 24 de Enero! Entradas a través de PortalDisc.',
     imagen: '/img/slides/slide_lestani.webp',
     imagenMovil: '/img/slides/slide_lestani_movil.webp',
+    enlace: 'https://portaldisc.com/evento/kizunashowtime2027'
   },
   {
     titulo: 'KIZUNA SHOWTIME',
@@ -47,6 +48,8 @@ const eventos = [
   { nombre: 'Rewindverso', logo: '/img/rewindverso.svg', href: 'https://www.instagram.com/rewindverso.cl/' },
   { nombre: 'R4', logo: '/img/r4.svg', href: 'https://www.instagram.com/r4rock.cl/' },
 ]
+
+const esExterno = (url) => /^https?:\/\//.test(url)
 
 const fechas = [
   {
@@ -231,6 +234,14 @@ onBeforeUnmount(() => clearInterval(temporizador))
                 <h2 v-else class="titulo-slide">{{ s.titulo }}</h2>
                 <p>{{ s.texto }}</p>
             </div>
+            <a
+              v-if="s.enlace"
+              class="slide-enlace"
+              :href="s.enlace"
+              :target="esExterno(s.enlace) ? '_blank' : null"
+              :rel="esExterno(s.enlace) ? 'noopener' : null"
+              :aria-label="`${s.titulo}: ver más`"
+            ></a>
         </article>
 
         <div class="puntos" role="tablist" aria-label="Seleccionar diapositiva">
@@ -754,5 +765,19 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (max-width: 767px) {
   .slide { background-image: var(--img-movil); }
 }
+
+/* Enlace invisible que cubre toda la diapositiva */
+.slide-enlace {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.slide-enlace:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: -6px;
+}
+
+/* Los puntos deben quedar por encima del enlace para poder pulsarlos */
+.puntos { z-index: 2; }
 
 </style>
