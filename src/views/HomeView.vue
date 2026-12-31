@@ -8,9 +8,10 @@ import Postulaciones from '../components/Postulaciones.vue'
 /* ---------- Datos (edita aquí el contenido) ---------- */
 const enlaces = [
   { texto: 'Inicio', href: 'inicio' },
-  { texto: 'Nuestros eventos', href: '#eventos' },
-  { texto: 'Próximas fechas', href: '#fechas' },
+  { texto: 'Próximos Eventos', href: '#fechas' },
+  { texto: 'Links y Postulaciones', href: '#postulaciones' },
   { texto: 'Sobre nosotros', href: '#nosotros' },
+  { texto: 'Nuestros eventos', href: '#eventos' },
   { texto: 'Contáctanos', href: '#contacto' },
 ]
 

@@ -4,39 +4,15 @@
 // Cada tarjeta: icono (imagen), título, descripción y enlace al formulario
 const postulaciones = [
   {
-    titulo: 'Tiendas',
-    descripcion: 'Ofrece tus productos en el espacio de tiendas del evento.',
+    titulo: 'Emprendimientos Kizuna SHOWTIME',
+    descripcion: 'Ofrece tus productos en el evento del verano',
     icono: '/img/postulaciones/tiendas.svg',
     href: '#',
   },
   {
-    titulo: 'Cosplayers',
+    titulo: 'Competencia cosplay Kizuna SHOWTIME',
     descripcion: 'Participa en concursos, pasarelas y actividades cosplay.',
     icono: '/img/postulaciones/cosplayers.svg',
-    href: '#',
-  },
-  {
-    titulo: 'Dance covers',
-    descripcion: 'Sube al escenario con tu grupo de baile.',
-    icono: '/img/postulaciones/dance-covers.svg',
-    href: '#',
-  },
-  {
-    titulo: 'Artistas e ilustradores',
-    descripcion: 'Muestra y vende tu arte en la zona de artistas.',
-    icono: '/img/postulaciones/artistas.svg',
-    href: '#',
-  },
-  {
-    titulo: 'Bandas y música',
-    descripcion: 'Presenta tu banda o proyecto musical en vivo.',
-    icono: '/img/postulaciones/bandas.svg',
-    href: '#',
-  },
-  {
-    titulo: 'Staff y voluntariado',
-    descripcion: 'Sé parte del equipo que hace posible el evento.',
-    icono: '/img/postulaciones/staff.svg',
     href: '#',
   },
 ]
