@@ -3,6 +3,8 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import InstagramFeed from '../components/InstagramFeed.vue'
 import { redes } from '../data/redes'
 
+import Postulaciones from '../components/Postulaciones.vue'
+
 /* ---------- Datos (edita aquí el contenido) ---------- */
 const enlaces = [
   { texto: 'Inicio', href: 'inicio' },
@@ -18,13 +20,16 @@ const slides = [
     texto: '¡La voz de Pomni de Digital Circus llega por primera vez a La Serena el domingo 24 de Enero! Entradas a través de PortalDisc.',
     imagen: '/img/slides/slide_lestani.webp',
     imagenMovil: '/img/slides/slide_lestani_movil.webp',
-    enlace: 'https://portaldisc.com/evento/kizunashowtime2027'
+    enlace: 'https://portaldisc.com/evento/kizunashowtime2027',
+    textoEnlace: 'Comprar entradas'
   },
   {
-    titulo: 'KIZUNA SHOWTIME',
-    texto: '¿Qué es lo que se viene? ¡Prepárate para un espectáculo que te dejará sin aliento!',
+    titulo: 'KIZUNA SHOWTIME: PREVENTA 1 ACTIVA',
+    texto: '¡Ya están disponibles las entradas para Kizuna Showtime 2027! No te quedes fuera del EVENTO DEL VERANO. Entradas a través de PortalDisc.',
     imagen: '/img/slides/slide_showtime.webp',
     imagenMovil: '/img/slides/slide_showtime_movil.webp',
+    enlace: 'https://portaldisc.com/evento/kizunashowtime2027',
+    textoEnlace: 'Comprar entradas'
   },
   {
     titulo: 'FRIKIFERIA NAVIDEÑA 2026',
@@ -233,6 +238,9 @@ onBeforeUnmount(() => clearInterval(temporizador))
                 <h1 v-if="i === 0">{{ s.titulo }}</h1>
                 <h2 v-else class="titulo-slide">{{ s.titulo }}</h2>
                 <p>{{ s.texto }}</p>
+                <span v-if="s.enlace" class="slide-boton" aria-hidden="true">
+                  {{ s.textoEnlace || 'Ver más' }} →
+                </span>
             </div>
             <a
               v-if="s.enlace"
@@ -240,7 +248,7 @@ onBeforeUnmount(() => clearInterval(temporizador))
               :href="s.enlace"
               :target="esExterno(s.enlace) ? '_blank' : null"
               :rel="esExterno(s.enlace) ? 'noopener' : null"
-              :aria-label="`${s.titulo}: ver más`"
+              :aria-label="`${s.titulo}: ${s.textoEnlace || 'ver más'}`"
             ></a>
         </article>
 
@@ -311,6 +319,12 @@ onBeforeUnmount(() => clearInterval(temporizador))
           >kizunafest.cl</a>
         </h2>
         <InstagramFeed />
+      </section>
+
+      <!-- POSTULACIONES -->
+      <section id="postulaciones" class="seccion alterna">
+        <h2>Links y Postulaciones</h2>
+        <Postulaciones />
       </section>
 
       <!-- SOBRE NOSOTROS -->
@@ -779,5 +793,27 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 /* Los puntos deben quedar por encima del enlace para poder pulsarlos */
 .puntos { z-index: 2; }
+
+.slide-boton {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.7rem 1.5rem;
+  font-weight: 700;
+  color: #0b1220;
+  background: var(--acento);
+  border-radius: var(--radio);
+  transition: filter 0.2s, transform 0.2s;
+}
+
+/* El botón reacciona cuando el mouse está sobre cualquier parte de la diapositiva */
+.slide:hover .slide-boton {
+  filter: brightness(1.1);
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-boton { transition: none; }
+  .slide:hover .slide-boton { transform: none; }
+}
 
 </style>
