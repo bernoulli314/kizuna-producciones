@@ -5,13 +5,13 @@
 const postulaciones = [
   {
     titulo: 'Emprendimientos Kizuna SHOWTIME',
-    descripcion: 'Ofrece tus productos en el evento del verano',
+    descripcion: 'Ofrece tus productos en el evento del verano.',
     icono: '/img/postulaciones/tiendas.svg',
     href: 'https://forms.gle/26XasRt1JE6Xc2B98',
   },
   {
     titulo: 'Competencia cosplay Kizuna SHOWTIME',
-    descripcion: 'Participa en concursos, pasarelas y actividades cosplay.',
+    descripcion: 'Inscripciones abiertas para la competencia de cosplay y pasarela libre sin competencia.',
     icono: '/img/postulaciones/cosplayers.svg',
     href: 'https://forms.gle/BHdnrP4z2tj2BwMHA',
   },
