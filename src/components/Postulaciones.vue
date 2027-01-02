@@ -15,6 +15,12 @@ const postulaciones = [
     icono: '/img/postulaciones/cosplayers.svg',
     href: 'https://forms.gle/BHdnrP4z2tj2BwMHA',
   },
+  {
+    titulo: 'Postulaciones Dance Covers Kizuna SHOWTIME',
+    descripcion: 'Inscripciones abiertas para las presentaciones de Dance Covers.',
+    icono: '/img/postulaciones/dance-covers.svg',
+    href: 'https://forms.gle/4VK7w3rHTkSgpqjz9',
+  }
 ]
 
 // Datos de contacto: reemplaza los X por tu número real
